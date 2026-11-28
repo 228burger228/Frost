@@ -2351,3 +2351,40 @@
     width: 290px;
   }
 }
+
+
+/* Professional Icons & Privacy Modal */
+.trustbar-icon-svg {
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.footer-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted-on-dark);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-inline-link:hover {
+  color: var(--accent);
+}
+
+.privacy-modal-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.privacy-modal-body ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

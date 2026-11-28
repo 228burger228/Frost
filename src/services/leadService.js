@@ -14,12 +14,12 @@ export async function submitLead(payload) {
   if (CONTACT_CONFIG.telegramBotToken && CONTACT_CONFIG.telegramChatId) {
     try {
       const text = [
-        '❄️ <b>Новая заявка с сайта Алекспром</b>',
-        `👤 <b>Имя:</b> ${escapeHtml(payload.name)}`,
-        `📞 <b>Телефон:</b> <code>${escapeHtml(payload.phone)}</code>`,
-        `📦 <b>Оборудование:</b> ${escapeHtml(equipmentText)}`,
-        payload.comment ? `📝 <b>Комментарий:</b> ${escapeHtml(payload.comment)}` : '',
-        `⏰ <b>Время:</b> ${timeString} (МСК)`
+        '<b>Новая заявка с сайта Алекспром</b>',
+        `<b>Имя:</b> ${escapeHtml(payload.name)}`,
+        `<b>Телефон:</b> <code>${escapeHtml(payload.phone)}</code>`,
+        `<b>Оборудование:</b> ${escapeHtml(equipmentText)}`,
+        payload.comment ? `<b>Комментарий:</b> ${escapeHtml(payload.comment)}` : '',
+        `<b>Время:</b> ${timeString} (МСК)`
       ].filter(Boolean).join('\n');
 
       const tgRes = await fetch(
@@ -71,10 +71,10 @@ export async function submitLead(payload) {
   // 3. Формирование прямых ссылок в WhatsApp и Telegram для клиента
   const msgText = encodeURIComponent(
     `Здравствуйте! Оставил заявку на сайте «Алекспром».\n\n` +
-    `👤 Имя: ${payload.name}\n` +
-    `📞 Телефон: ${payload.phone}\n` +
-    `❄ Оборудование: ${equipmentText}\n` +
-    (payload.comment ? `📝 Комментарий: ${payload.comment}\n` : '')
+    `Имя: ${payload.name}\n` +
+    `Телефон: ${payload.phone}\n` +
+    `Оборудование: ${equipmentText}\n` +
+    (payload.comment ? `Комментарий: ${payload.comment}\n` : '')
   );
 
   const whatsappUrl = `https://wa.me/${CONTACT_CONFIG.whatsappPhone}?text=${msgText}`;

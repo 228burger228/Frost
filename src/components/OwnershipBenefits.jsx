@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function OwnershipBenefits() {
   const cards = [
@@ -36,10 +37,7 @@ export default function OwnershipBenefits() {
               <div className="benefit-card-top">
                 <span className="benefit-num font-mono">{card.num}</span>
                 <span className="benefit-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
+                  <ArrowUpRight size={20} strokeWidth={1.75} />
                 </span>
               </div>
               <h3 className="benefit-title">{card.title}</h3>

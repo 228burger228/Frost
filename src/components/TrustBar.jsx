@@ -1,28 +1,25 @@
 import React from 'react';
-import truckIcon from '../assets/icons/truck.svg';
-import shieldIcon from '../assets/icons/shield.svg';
-import toolIcon from '../assets/icons/tool.svg';
-import pinIcon from '../assets/icons/pin.svg';
+import { Truck, ShieldCheck, Wrench, MapPin } from 'lucide-react';
 
 export default function TrustBar() {
   const items = [
     {
-      icon: truckIcon,
+      Icon: Truck,
       title: 'Доставка по всей РФ',
       desc: 'Отгрузка в день оплаты'
     },
     {
-      icon: shieldIcon,
+      Icon: ShieldCheck,
       title: '1 год гарантии',
       desc: 'Комплектующие в наличии'
     },
     {
-      icon: toolIcon,
+      Icon: Wrench,
       title: 'Заводской запуск',
       desc: 'Проверка перед отгрузкой'
     },
     {
-      icon: pinIcon,
+      Icon: MapPin,
       title: 'Осмотр в демо-зале',
       desc: 'Покажем работу оборудования'
     }
@@ -32,24 +29,20 @@ export default function TrustBar() {
     <section className="trustbar-section">
       <div className="container">
         <div className="trustbar-grid">
-          {items.map((item, idx) => (
-            <div key={idx} className="trustbar-item">
-              <div className="trustbar-icon-wrap">
-                <img 
-                  src={item.icon} 
-                  alt="" 
-                  className="trustbar-icon"
-                  width="24"
-                  height="24"
-                  loading="lazy"
-                />
+          {items.map((item, idx) => {
+            const IconComponent = item.Icon;
+            return (
+              <div key={idx} className="trustbar-item">
+                <div className="trustbar-icon-wrap" aria-hidden="true">
+                  <IconComponent size={20} strokeWidth={1.75} className="trustbar-icon-svg" />
+                </div>
+                <div className="trustbar-text">
+                  <span className="trustbar-title">{item.title}</span>
+                  <span className="trustbar-desc">{item.desc}</span>
+                </div>
               </div>
-              <div className="trustbar-text">
-                <span className="trustbar-title">{item.title}</span>
-                <span className="trustbar-desc">{item.desc}</span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

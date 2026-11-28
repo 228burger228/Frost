@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MessageSquare, MessageCircle, Send, Phone, X } from 'lucide-react';
+import { CONTACT_CONFIG, getWhatsAppDirectUrl, getTelegramDirectUrl } from '../config/contacts';
 
 export default function QuickContactWidget({ onOpenQuote }) {
   const [isOpen, setIsOpen] = useState(false);
   const widgetRef = useRef(null);
 
-  // Close on outside click or ESC key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
@@ -38,7 +39,6 @@ export default function QuickContactWidget({ onOpenQuote }) {
 
   return (
     <div className="quick-contact-container" ref={widgetRef}>
-      {/* Expanded Popup Menu */}
       {isOpen && (
         <div 
           className="quick-contact-popup"
@@ -50,7 +50,7 @@ export default function QuickContactWidget({ onOpenQuote }) {
               <span className="popup-title">Отдел подбора</span>
               <span className="popup-status">
                 <span className="status-dot"></span>
-                Инженеры онлайн
+                На связи {CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}
               </span>
             </div>
             <button 
@@ -59,65 +59,55 @@ export default function QuickContactWidget({ onOpenQuote }) {
               onClick={() => setIsOpen(false)}
               aria-label="Закрыть меню связи"
             >
-              ✕
+              <X size={18} strokeWidth={2} />
             </button>
           </div>
 
           <p className="popup-desc">
-            Склад и демо-зал в СПб. Отвечаем за 5–10 минут:
+            Склад и демо-зал в {CONTACT_CONFIG.city}е. Уточним наличие и расчёт доставки:
           </p>
 
           <div className="quick-contact-links">
-            {/* WhatsApp */}
             <a 
-              href="https://wa.me/79219001234?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%85%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%BF%D1%80%D0%BE%D0%BC" 
+              href={getWhatsAppDirectUrl()} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="quick-link-item quick-link-whatsapp"
             >
               <div className="quick-link-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
+                <MessageCircle size={18} strokeWidth={2} />
               </div>
               <div className="quick-link-text">
                 <span className="quick-link-label">Написать в WhatsApp</span>
-                <span className="quick-link-sub font-mono">Прямой чат с инженером</span>
+                <span className="quick-link-sub font-mono">Прямой чат</span>
               </div>
             </a>
 
-            {/* Telegram */}
             <a 
-              href="https://t.me/alexprom_cold" 
+              href={getTelegramDirectUrl()} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="quick-link-item quick-link-telegram"
             >
               <div className="quick-link-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="22" y1="2" x2="11" y2="13" />
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
+                <Send size={18} strokeWidth={2} />
               </div>
               <div className="quick-link-text">
                 <span className="quick-link-label">Чат в Telegram</span>
-                <span className="quick-link-sub font-mono">@alexprom_cold</span>
+                <span className="quick-link-sub font-mono">@{CONTACT_CONFIG.telegramUsername}</span>
               </div>
             </a>
 
-            {/* Phone */}
             <a 
-              href="tel:+78123857460" 
+              href={`tel:${CONTACT_CONFIG.phoneHref}`} 
               className="quick-link-item quick-link-phone"
             >
               <div className="quick-link-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
+                <Phone size={18} strokeWidth={2} />
               </div>
               <div className="quick-link-text">
-                <span className="quick-link-label">+7 (812) 385-74-60</span>
-                <span className="quick-link-sub font-mono">Санкт-Петербург · 10:00–20:00</span>
+                <span className="quick-link-label">{CONTACT_CONFIG.phoneDisplay}</span>
+                <span className="quick-link-sub font-mono">{CONTACT_CONFIG.city} · {CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}</span>
               </div>
             </a>
           </div>
@@ -126,7 +116,7 @@ export default function QuickContactWidget({ onOpenQuote }) {
             <button 
               type="button" 
               className="btn btn-primary"
-              style={{ width: '100%', fontSize: '13px', padding: '10px 14px' }}
+              style={{ width: '100%', fontSize: '13px', padding: '10px 14px', minHeight: '42px' }}
               onClick={handleOpenModal}
             >
               Заказать обратный звонок
@@ -135,7 +125,6 @@ export default function QuickContactWidget({ onOpenQuote }) {
         </div>
       )}
 
-      {/* Floating Trigger Button */}
       <button 
         type="button" 
         className={`quick-contact-trigger ${isOpen ? 'active' : ''}`}
@@ -145,14 +134,9 @@ export default function QuickContactWidget({ onOpenQuote }) {
       >
         <span className="trigger-pulse"></span>
         {isOpen ? (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <X size={20} strokeWidth={2.2} />
         ) : (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
+          <MessageSquare size={20} strokeWidth={2} />
         )}
         <span className="trigger-badge font-mono">Связь</span>
       </button>

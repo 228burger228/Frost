@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+Sitemap: https://228burger228.github.io/Frost/sitemap.xml

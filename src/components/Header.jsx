@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { MapPin, ArrowRight, ArrowLeft } from 'lucide-react';
+import { CONTACT_CONFIG } from '../config/contacts';
 
 export default function Header({ onOpenQuote, activePage, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -115,10 +117,7 @@ export default function Header({ onOpenQuote, activePage, onNavigate }) {
                 className="nav-link header-back-link" 
                 onClick={() => onNavigate('home', 'catalog')}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
+                <ArrowLeft size={14} strokeWidth={2} />
                 <span>В каталог</span>
               </button>
               <span className="header-pdp-hint font-mono">Карточка оборудования</span>
@@ -168,13 +167,10 @@ export default function Header({ onOpenQuote, activePage, onNavigate }) {
         <div className="header-right">
           <div className="location-box">
             <span className="location-city">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Санкт-Петербург
+              <MapPin size={14} strokeWidth={2} />
+              {CONTACT_CONFIG.city}
             </span>
-            <span className="location-hours font-mono">10:00–20:00</span>
+            <span className="location-hours font-mono">{CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}</span>
           </div>
 
           <button 
@@ -183,10 +179,7 @@ export default function Header({ onOpenQuote, activePage, onNavigate }) {
             onClick={() => onOpenQuote('Запрос подбора оборудования')}
           >
             <span>Подобрать</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <ArrowRight size={16} strokeWidth={2} />
           </button>
 
           {/* Mobile Menu Toggle */}

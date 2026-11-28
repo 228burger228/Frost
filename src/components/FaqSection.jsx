@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { Star, ArrowUpRight, Plus, Minus } from 'lucide-react';
 import { faqItems } from '../data/products';
+import { CONTACT_CONFIG } from '../config/contacts';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -19,26 +21,23 @@ export default function FaqSection() {
           <div className="rating-card">
             <div className="rating-top">
               <span className="rating-num font-mono">5,0</span>
-              <div className="rating-stars">
-                {'★★★★★'.split('').map((star, i) => (
-                  <span key={i} className="star-icon">{star}</span>
+              <div className="rating-stars" aria-label="Рейтинг 5 из 5">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={18} fill="#f59e0b" color="#f59e0b" strokeWidth={1.5} />
                 ))}
               </div>
             </div>
             <p className="rating-text">
-              Рейтинг продавца на Авито на основе более 140 подтверждённых отзывов рестораторов и производств.
+              Рейтинг продавца на площадке Авито по отзывам покупателей оборудования.
             </p>
             <a 
-              href="https://www.avito.ru" 
+              href={CONTACT_CONFIG.avitoUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="rating-link font-mono"
             >
-              <span>Профиль на Авито</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
+              <span>Объявления на Авито</span>
+              <ArrowUpRight size={15} strokeWidth={2} />
             </a>
           </div>
         </div>
@@ -58,8 +57,8 @@ export default function FaqSection() {
                     aria-controls={`faq-answer-${idx}`}
                   >
                     <span className="accordion-question">{item.question}</span>
-                    <span className="accordion-icon font-mono">
-                      {isOpen ? '−' : '+'}
+                    <span className="accordion-icon" aria-hidden="true">
+                      {isOpen ? <Minus size={18} strokeWidth={2} /> : <Plus size={18} strokeWidth={2} />}
                     </span>
                   </button>
 

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { Check, ArrowRight, MessageCircle, Send } from 'lucide-react';
 import { submitLead } from '../services/leadService';
+import { CONTACT_CONFIG } from '../config/contacts';
 
 export default function LeadForm({ defaultProduct = '' }) {
   const [formData, setFormData] = useState({
@@ -86,7 +88,7 @@ export default function LeadForm({ defaultProduct = '' }) {
           </p>
 
           <div className="lead-direct-contacts font-mono">
-            <span>Санкт-Петербург · Пн–Вс 10:00–20:00</span>
+            <span>{CONTACT_CONFIG.city} · {CONTACT_CONFIG.workHours}</span>
             <p>Отгрузка в день оплаты со склада</p>
           </div>
         </div>
@@ -98,32 +100,39 @@ export default function LeadForm({ defaultProduct = '' }) {
           {status === 'success' ? (
             <div className="form-success-box" role="alert">
               <div className="success-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#243C31" strokeWidth="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
+                <Check size={28} strokeWidth={2.5} color="#243C31" />
               </div>
               <h4 className="success-title">Заявка успешно принята</h4>
               <p className="success-desc">
                 Инженер проверит наличие и свяжется с вами по номеру <strong className="font-mono">{formData.phone}</strong> для согласования спецификации.
               </p>
 
-              {leadResult?.whatsappUrl && (
-                <div style={{ marginTop: '20px', width: '100%' }}>
+              <div className="success-actions-stack" style={{ marginTop: '20px', width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {leadResult?.whatsappUrl && (
                   <a
                     href={leadResult.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary"
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    style={{ width: '100%' }}
                   >
+                    <MessageCircle size={17} strokeWidth={2} />
                     <span>Открыть диалог в WhatsApp</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
                   </a>
-                </div>
-              )}
+                )}
+                {leadResult?.telegramUrl && (
+                  <a
+                    href={leadResult.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                    style={{ width: '100%' }}
+                  >
+                    <Send size={16} strokeWidth={2} />
+                    <span>Написать в Telegram</span>
+                  </a>
+                )}
+              </div>
 
               <button
                 type="button"
@@ -218,10 +227,7 @@ export default function LeadForm({ defaultProduct = '' }) {
                 disabled={status === 'submitting'}
               >
                 <span>{status === 'submitting' ? 'Отправляем…' : 'Получить расчёт цены'}</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <ArrowRight size={18} strokeWidth={2} />
               </button>
             </form>
           )}

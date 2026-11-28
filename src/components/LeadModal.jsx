@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { X, Check, ArrowRight, MessageCircle, Send } from 'lucide-react';
 import { submitLead } from '../services/leadService';
 
 export default function LeadModal({ isOpen, onClose, productTitle = '' }) {
@@ -90,15 +91,13 @@ export default function LeadModal({ isOpen, onClose, productTitle = '' }) {
           onClick={onClose}
           aria-label="Закрыть окно"
         >
-          ✕
+          <X size={18} strokeWidth={2} />
         </button>
 
         {status === 'success' ? (
           <div className="modal-success-state">
             <div className="success-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#243C31" strokeWidth="2.5">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <Check size={28} strokeWidth={2.5} color="#243C31" />
             </div>
             <h3 className="modal-title">Заявка принята</h3>
             <p className="modal-desc">
@@ -111,13 +110,23 @@ export default function LeadModal({ isOpen, onClose, productTitle = '' }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
-                style={{ width: '100%', marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                style={{ width: '100%', marginTop: '16px' }}
               >
+                <MessageCircle size={17} strokeWidth={2} />
                 <span>Написать сразу в WhatsApp</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+              </a>
+            )}
+
+            {leadResult?.telegramUrl && (
+              <a
+                href={leadResult.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+                style={{ width: '100%', marginTop: '8px' }}
+              >
+                <Send size={16} strokeWidth={2} />
+                <span>Написать в Telegram</span>
               </a>
             )}
 
@@ -211,10 +220,7 @@ export default function LeadModal({ isOpen, onClose, productTitle = '' }) {
                 disabled={status === 'submitting'}
               >
                 <span>{status === 'submitting' ? 'Отправляем…' : 'Получить расчёт'}</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <ArrowRight size={18} strokeWidth={2} />
               </button>
             </form>
           </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Check } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
@@ -10,6 +11,7 @@ import FaqSection from './components/FaqSection';
 import LeadForm from './components/LeadForm';
 import ProductDetailPage from './components/ProductDetailPage';
 import LeadModal from './components/LeadModal';
+import PrivacyModal from './components/PrivacyModal';
 import QuickContactWidget from './components/QuickContactWidget';
 import Footer from './components/Footer';
 import { products } from './data/products';
@@ -21,6 +23,7 @@ export default function App() {
   const [selectedProductId, setSelectedProductId] = useState('blast-freezer-12');
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   const selectedProduct = products.find(p => p.id === selectedProductId) || products[0];
@@ -172,6 +175,7 @@ export default function App() {
       <Footer
         onNavigate={handleNavigate}
         onOpenQuote={handleOpenQuote}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
       />
 
       <LeadModal
@@ -180,13 +184,20 @@ export default function App() {
         productTitle={modalTitle}
       />
 
+      <PrivacyModal
+        isOpen={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+      />
+
       {/* Floating Quick Contact Widget (WhatsApp / Telegram / Call) */}
       <QuickContactWidget onOpenQuote={handleOpenQuote} />
 
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="toast-notification" role="status" aria-live="polite">
-          <span className="toast-icon">✓</span>
+          <span className="toast-icon" aria-hidden="true">
+            <Check size={13} strokeWidth={3} />
+          </span>
           <span>{toastMessage}</span>
         </div>
       )}
