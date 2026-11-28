@@ -130,6 +130,19 @@ export default function LeadModal({ isOpen, onClose, productTitle = '' }) {
               </a>
             )}
 
+            {leadResult?.avitoUrl && (
+              <a
+                href={leadResult.avitoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{ width: '100%', marginTop: '12px' }}
+              >
+                <span>Написать Алексею на Авито</span>
+                <ArrowRight size={16} strokeWidth={2} />
+              </a>
+            )}
+
             <button
               type="button"
               className="btn btn-secondary"

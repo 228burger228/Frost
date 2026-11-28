@@ -168,9 +168,9 @@ export default function Header({ onOpenQuote, activePage, onNavigate }) {
           <div className="location-box">
             <span className="location-city">
               <MapPin size={14} strokeWidth={2} />
-              {CONTACT_CONFIG.city}
+              {CONTACT_CONFIG.city} · ул. Бехтерева, 2
             </span>
-            <span className="location-hours font-mono">{CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}</span>
+            <span className="location-hours font-mono">{CONTACT_CONFIG.workHours}</span>
           </div>
 
           <button 
@@ -244,7 +244,7 @@ export default function Header({ onOpenQuote, activePage, onNavigate }) {
             </button>
             
             <div className="mobile-drawer-footer">
-              <p className="font-mono">Склад и демо-зал: г. Санкт-Петербург</p>
+              <p className="font-mono">Склад: {CONTACT_CONFIG.address}</p>
               <button 
                 type="button" 
                 className="btn btn-primary" 

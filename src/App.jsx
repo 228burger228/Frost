@@ -174,6 +174,7 @@ export default function App() {
 
       <Footer
         onNavigate={handleNavigate}
+        onSelectProduct={handleSelectProduct}
         onOpenQuote={handleOpenQuote}
         onOpenPrivacy={() => setPrivacyOpen(true)}
       />

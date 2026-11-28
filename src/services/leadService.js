@@ -1,8 +1,7 @@
-import { CONTACT_CONFIG } from '../config/contacts';
+import { CONTACT_CONFIG, getWhatsAppDirectUrl, getTelegramDirectUrl } from '../config/contacts';
 
 /**
- * Единая отправка лида в Telegram Bot и Formspree (на почту)
- * + формирование прямых ссылок для мгновенного дублирования клиентом
+ * Отправка заявки в Telegram Bot / Formspree + реальные каналы связи (Авито / опционально мессенджеры)
  */
 export async function submitLead(payload) {
   const equipmentText = payload.equipment || payload.productTitle || 'подбор оборудования';
@@ -68,26 +67,20 @@ export async function submitLead(payload) {
     }
   }
 
-  // 3. Формирование прямых ссылок в WhatsApp и Telegram для клиента
-  const msgText = encodeURIComponent(
+  const plainMessage =
     `Здравствуйте! Оставил заявку на сайте «Алекспром».\n\n` +
     `Имя: ${payload.name}\n` +
     `Телефон: ${payload.phone}\n` +
     `Оборудование: ${equipmentText}\n` +
-    (payload.comment ? `Комментарий: ${payload.comment}\n` : '')
-  );
-
-  const whatsappUrl = `https://wa.me/${CONTACT_CONFIG.whatsappPhone}?text=${msgText}`;
-  const telegramUrl = CONTACT_CONFIG.telegramUsername 
-    ? `https://t.me/${CONTACT_CONFIG.telegramUsername}`
-    : '';
+    (payload.comment ? `Комментарий: ${payload.comment}\n` : '');
 
   return {
     success: true,
     sentViaTelegram,
     sentViaFormspree,
-    whatsappUrl,
-    telegramUrl
+    whatsappUrl: getWhatsAppDirectUrl(plainMessage),
+    telegramUrl: getTelegramDirectUrl(),
+    avitoUrl: payload.avitoUrl || CONTACT_CONFIG.avitoProfileUrl
   };
 }
 

@@ -132,6 +132,18 @@ export default function LeadForm({ defaultProduct = '' }) {
                     <span>Написать в Telegram</span>
                   </a>
                 )}
+                {leadResult?.avitoUrl && (
+                  <a
+                    href={leadResult.avitoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ width: '100%' }}
+                  >
+                    <span>Написать Алексею на Авито</span>
+                    <ArrowRight size={16} strokeWidth={2} />
+                  </a>
+                )}
               </div>
 
               <button
@@ -193,9 +205,9 @@ export default function LeadForm({ defaultProduct = '' }) {
                   onChange={(e) => setFormData(prev => ({ ...prev, equipment: e.target.value }))}
                   disabled={status === 'submitting'}
                 >
-                  <option value="Шкафы шоковой заморозки (10 / 12 уровней)">Шкафы шоковой заморозки (10 / 12 уровней)</option>
-                  <option value="Салат-бары охлаждаемые">Салат-бары охлаждаемые</option>
-                  <option value="Холодильные витрины">Холодильные витрины</option>
+                  <option value="Шкафы и камеры шоковой заморозки">Шкафы и камеры шоковой заморозки (10/12 ур., VALEX 3 м³)</option>
+                  <option value="Охлаждаемые ванны и салат-бары">Охлаждаемые ванны и салат-бары (М413, М3,5)</option>
+                  <option value="Настольные и встраиваемые витрины">Настольные и встраиваемые витрины (Кобальт)</option>
                   <option value="Индивидуальный размер / под заказ">Индивидуальный размер / под заказ</option>
                 </select>
               </div>

@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, MessageCircle, Send, Phone, X } from 'lucide-react';
+import { MessageSquare, MessageCircle, Send, Phone, X, MapPin, ArrowUpRight } from 'lucide-react';
 import { CONTACT_CONFIG, getWhatsAppDirectUrl, getTelegramDirectUrl } from '../config/contacts';
 
 export default function QuickContactWidget({ onOpenQuote }) {
   const [isOpen, setIsOpen] = useState(false);
   const widgetRef = useRef(null);
+
+  const whatsappUrl = getWhatsAppDirectUrl();
+  const telegramUrl = getTelegramDirectUrl();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -33,7 +36,7 @@ export default function QuickContactWidget({ onOpenQuote }) {
   const handleOpenModal = () => {
     setIsOpen(false);
     if (onOpenQuote) {
-      onOpenQuote('Экспресс-консультация по подбору');
+      onOpenQuote('Расчёт и подбор оборудования');
     }
   };
 
@@ -43,14 +46,14 @@ export default function QuickContactWidget({ onOpenQuote }) {
         <div 
           className="quick-contact-popup"
           role="dialog"
-          aria-label="Каналы связи с инженером"
+          aria-label="Каналы связи и адрес склада"
         >
           <div className="quick-contact-popup-header">
             <div className="popup-header-info">
-              <span className="popup-title">Отдел подбора</span>
+              <span className="popup-title">{CONTACT_CONFIG.brandName} · {CONTACT_CONFIG.contactPerson}</span>
               <span className="popup-status">
                 <span className="status-dot"></span>
-                На связи {CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}
+                {CONTACT_CONFIG.workHours}
               </span>
             </div>
             <button 
@@ -64,52 +67,88 @@ export default function QuickContactWidget({ onOpenQuote }) {
           </div>
 
           <p className="popup-desc">
-            Склад и демо-зал в {CONTACT_CONFIG.city}е. Уточним наличие и расчёт доставки:
+            Склад и осмотр: {CONTACT_CONFIG.address} ({CONTACT_CONFIG.metro}).
           </p>
 
           <div className="quick-contact-links">
             <a 
-              href={getWhatsAppDirectUrl()} 
+              href={CONTACT_CONFIG.avitoAllItemsUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="quick-link-item quick-link-whatsapp"
+              className="quick-link-item"
             >
               <div className="quick-link-icon-wrap">
-                <MessageCircle size={18} strokeWidth={2} />
+                <ArrowUpRight size={18} strokeWidth={2} />
               </div>
               <div className="quick-link-text">
-                <span className="quick-link-label">Написать в WhatsApp</span>
-                <span className="quick-link-sub font-mono">Прямой чат</span>
+                <span className="quick-link-label">Профиль на Авито</span>
+                <span className="quick-link-sub font-mono">Рейтинг {CONTACT_CONFIG.avitoRating} · {CONTACT_CONFIG.avitoReviewsCount} отзывов</span>
               </div>
             </a>
 
             <a 
-              href={getTelegramDirectUrl()} 
+              href={CONTACT_CONFIG.mapUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="quick-link-item quick-link-telegram"
+              className="quick-link-item"
             >
               <div className="quick-link-icon-wrap">
-                <Send size={18} strokeWidth={2} />
+                <MapPin size={18} strokeWidth={2} />
               </div>
               <div className="quick-link-text">
-                <span className="quick-link-label">Чат в Telegram</span>
-                <span className="quick-link-sub font-mono">@{CONTACT_CONFIG.telegramUsername}</span>
+                <span className="quick-link-label">ул. Бехтерева, 2 (СПб)</span>
+                <span className="quick-link-sub font-mono">Открыть на Яндекс.Картах</span>
               </div>
             </a>
 
-            <a 
-              href={`tel:${CONTACT_CONFIG.phoneHref}`} 
-              className="quick-link-item quick-link-phone"
-            >
-              <div className="quick-link-icon-wrap">
-                <Phone size={18} strokeWidth={2} />
-              </div>
-              <div className="quick-link-text">
-                <span className="quick-link-label">{CONTACT_CONFIG.phoneDisplay}</span>
-                <span className="quick-link-sub font-mono">{CONTACT_CONFIG.city} · {CONTACT_CONFIG.workHours.replace('Ежедневно ', '')}</span>
-              </div>
-            </a>
+            {whatsappUrl && (
+              <a 
+                href={whatsappUrl} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="quick-link-item quick-link-whatsapp"
+              >
+                <div className="quick-link-icon-wrap">
+                  <MessageCircle size={18} strokeWidth={2} />
+                </div>
+                <div className="quick-link-text">
+                  <span className="quick-link-label">Написать в WhatsApp</span>
+                  <span className="quick-link-sub font-mono">Прямой чат</span>
+                </div>
+              </a>
+            )}
+
+            {telegramUrl && (
+              <a 
+                href={telegramUrl} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="quick-link-item quick-link-telegram"
+              >
+                <div className="quick-link-icon-wrap">
+                  <Send size={18} strokeWidth={2} />
+                </div>
+                <div className="quick-link-text">
+                  <span className="quick-link-label">Чат в Telegram</span>
+                  <span className="quick-link-sub font-mono">@{CONTACT_CONFIG.telegramUsername}</span>
+                </div>
+              </a>
+            )}
+
+            {CONTACT_CONFIG.phoneDisplay && (
+              <a 
+                href={`tel:${CONTACT_CONFIG.phoneHref}`} 
+                className="quick-link-item quick-link-phone"
+              >
+                <div className="quick-link-icon-wrap">
+                  <Phone size={18} strokeWidth={2} />
+                </div>
+                <div className="quick-link-text">
+                  <span className="quick-link-label">{CONTACT_CONFIG.phoneDisplay}</span>
+                  <span className="quick-link-sub font-mono">{CONTACT_CONFIG.city}</span>
+                </div>
+              </a>
+            )}
           </div>
 
           <div className="quick-contact-action">
@@ -119,7 +158,7 @@ export default function QuickContactWidget({ onOpenQuote }) {
               style={{ width: '100%', fontSize: '13px', padding: '10px 14px', minHeight: '42px' }}
               onClick={handleOpenModal}
             >
-              Заказать обратный звонок
+              Заказать расчёт стоимости
             </button>
           </div>
         </div>
@@ -129,7 +168,7 @@ export default function QuickContactWidget({ onOpenQuote }) {
         type="button" 
         className={`quick-contact-trigger ${isOpen ? 'active' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Открыть каналы связи и контакты"
+        aria-label="Открыть каналы связи и адрес"
         aria-expanded={isOpen}
       >
         <span className="trigger-pulse"></span>

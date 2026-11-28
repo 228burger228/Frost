@@ -1,11 +1,19 @@
-import React, { useState } from 'react';
-import { ArrowRight, BarChart2, Heart, Check } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, ArrowUpRight, BarChart2, Heart, Check } from 'lucide-react';
 import { formatPrice } from '../data/products';
+import { CONTACT_CONFIG } from '../config/contacts';
 
 export default function ProductDetailPage({ product, onBack, onOpenQuote, onToast }) {
   const [activeTab, setActiveTab] = useState('specs'); // specs | delivery
   const [isFavorite, setIsFavorite] = useState(false);
   const [isCompared, setIsCompared] = useState(false);
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  const galleryImages = product.gallery?.length ? product.gallery : [product.detailImage || product.image];
+
+  useEffect(() => {
+    setActiveImageIdx(0);
+  }, [product.id]);
 
   const handleFavoriteClick = () => {
     const nextState = !isFavorite;
@@ -48,7 +56,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                 <span className="pdp-image-badge font-mono">{product.badge}</span>
               )}
               <img 
-                src={product.detailImage || product.image} 
+                src={galleryImages[activeImageIdx] || product.detailImage || product.image} 
                 alt={product.name} 
                 className="pdp-main-img" 
                 width="500"
@@ -60,17 +68,27 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
             </div>
             
             <div className="pdp-thumbs-row">
-              <div className="pdp-thumb-item active">
-                <img 
-                  src={product.image} 
-                  alt="Миниатюра товара" 
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <span className="thumb-note font-mono">Фото образца в демо-зале СПб</span>
+              {galleryImages.map((imgSrc, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`pdp-thumb-item ${activeImageIdx === idx ? 'active' : ''}`}
+                  onClick={() => setActiveImageIdx(idx)}
+                  aria-label={`Фото ${idx + 1}: ${product.name}`}
+                >
+                  <img 
+                    src={imgSrc} 
+                    alt={`${product.name} — вид ${idx + 1}`} 
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              ))}
+              <span className="thumb-note font-mono">
+                {product.availabilityText || 'Склад и демо-зал: СПб, ул. Бехтерева, 2'}
+              </span>
             </div>
           </div>
 
@@ -147,18 +165,34 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                   <Heart size={16} strokeWidth={2} fill={isFavorite ? 'currentColor' : 'none'} />
                   <span>{isFavorite ? 'В избранном' : 'В избранное'}</span>
                 </button>
+
+                {product.avitoUrl && (
+                  <a 
+                    href={product.avitoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pdp-text-btn"
+                  >
+                    <span>На Авито</span>
+                    <ArrowUpRight size={15} strokeWidth={2} />
+                  </a>
+                )}
               </div>
             </div>
+
+            {product.description && (
+              <p className="pdp-description">{product.description}</p>
+            )}
 
             {/* Checkpoints */}
             <div className="pdp-checkpoints">
               <div className="chk-item">
                 <Check size={16} strokeWidth={2.5} className="chk-icon" />
-                <span>Осмотр и проверка в Санкт-Петербурге (склад / демо-зал)</span>
+                <span>Осмотр и проверка: {CONTACT_CONFIG.address} ({CONTACT_CONFIG.metro})</span>
               </div>
               <div className="chk-item">
                 <Check size={16} strokeWidth={2.5} className="chk-icon" />
-                <span>Отгрузка день в день по всей России в жесткой транспортной таре</span>
+                <span>Отправка по всей России транспортными компаниями или самовывоз</span>
               </div>
             </div>
           </div>

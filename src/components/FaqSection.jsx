@@ -13,14 +13,14 @@ export default function FaqSection() {
   return (
     <section id="faq" className="faq-section">
       <div className="container faq-grid">
-        {/* Left Side: Rating & Title */}
+        {/* Left Side: Real Avito Rating & Title */}
         <div className="faq-left">
           <span className="section-eyebrow font-mono">ПРОЗРАЧНЫЙ РАСЧЁТ</span>
           <h2 className="section-title">Цена понятна.<br />Условия — тоже.</h2>
 
           <div className="rating-card">
             <div className="rating-top">
-              <span className="rating-num font-mono">5,0</span>
+              <span className="rating-num font-mono">{CONTACT_CONFIG.avitoRating}</span>
               <div className="rating-stars" aria-label="Рейтинг 5 из 5">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} size={18} fill="#f59e0b" color="#f59e0b" strokeWidth={1.5} />
@@ -28,15 +28,15 @@ export default function FaqSection() {
               </div>
             </div>
             <p className="rating-text">
-              Рейтинг продавца на площадке Авито по отзывам покупателей оборудования.
+              Рейтинг {CONTACT_CONFIG.companyLegalName} на Авито на основе {CONTACT_CONFIG.avitoReviewsCount} отзывов покупателей (все оценки — 5★). {CONTACT_CONFIG.avitoSince}, собственное производство и проверенные реквизиты.
             </p>
             <a 
-              href={CONTACT_CONFIG.avitoUrl} 
+              href={CONTACT_CONFIG.avitoAllItemsUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="rating-link font-mono"
             >
-              <span>Объявления на Авито</span>
+              <span>Профиль и объявления на Авито</span>
               <ArrowUpRight size={15} strokeWidth={2} />
             </a>
           </div>
