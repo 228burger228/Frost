@@ -1,15 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, BarChart2, Heart, Check } from 'lucide-react';
-import { formatPrice } from '../data/products';
+import { formatPrice, products } from '../data/products';
 import { CONTACT_CONFIG } from '../config/contacts';
 
-export default function ProductDetailPage({ product, onBack, onOpenQuote, onToast }) {
+export default function ProductDetailPage({ product, onBack, onSelectProduct, onOpenQuote, onToast }) {
   const [activeTab, setActiveTab] = useState('specs'); // specs | delivery
   const [isFavorite, setIsFavorite] = useState(false);
   const [isCompared, setIsCompared] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const galleryImages = product.gallery?.length ? product.gallery : [product.detailImage || product.image];
+
+  // Sibling models in the same lineup (e.g., M2 / M2.5 / M3 / M3.5 / M4 / M4.5)
+  const familyVariants = product.familyGroup
+    ? products.filter((p) => p.familyGroup === product.familyGroup)
+    : [];
 
   useEffect(() => {
     setActiveImageIdx(0);
@@ -42,7 +47,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
           <span className="breadcrumb-sep">/</span>
           <button type="button" className="breadcrumb-btn" onClick={() => onBack('catalog')}>Каталог</button>
           <span className="breadcrumb-sep">/</span>
-          <span className="breadcrumb-current">{product.name}</span>
+          <span className="breadcrumb-current">{product.sku} · {product.name}</span>
         </nav>
       </div>
 
@@ -87,23 +92,40 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                 </button>
               ))}
               <span className="thumb-note font-mono">
-                {product.availabilityText || 'Склад и демо-зал: СПб, ул. Бехтерева, 2'}
+                {product.availabilityText || 'Склад: СПб, ул. Бехтерева, 2'}
               </span>
             </div>
           </div>
 
           {/* Details Column */}
           <div className="pdp-summary">
-            <div className="pdp-category-tag font-mono">
-              {product.category === 'blast-freezers' 
-                ? 'БЫСТРЫЙ ХОЛОД · ШОКОВАЯ ЗАМОРОЗКА' 
-                : product.category === 'salad-bars' 
-                ? 'РАБОЧИЕ СТОЛЫ · САЛАТ-БАРЫ' 
-                : 'ДЕМОНСТРАЦИОННЫЙ ХОЛОД · ВИТРИНЫ'}
+            <div className="pdp-meta-top font-mono">
+              <span>АРТИКУЛ: {product.sku}</span>
+              <span>·</span>
+              <span>{product.manufacturer}</span>
             </div>
 
             <h1 className="pdp-title">{product.name}</h1>
-            <p className="pdp-subtitle font-mono">{product.levels || product.dimensions} · официальная гарантия</p>
+            <p className="pdp-subtitle font-mono">{product.levels || product.dimensions}</p>
+
+            {/* Family Variant Selector (Hurakan style) */}
+            {familyVariants.length > 1 && (
+              <div className="pdp-variants-block">
+                <span className="variants-label font-mono">МОДИФИКАЦИИ ЛИНЕЙКИ:</span>
+                <div className="variants-grid">
+                  {familyVariants.map((variant) => (
+                    <button
+                      key={variant.id}
+                      type="button"
+                      className={`variant-chip font-mono ${variant.id === product.id ? 'active' : ''}`}
+                      onClick={() => onSelectProduct && onSelectProduct(variant.id)}
+                    >
+                      {variant.shortName || variant.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* 4 Key Metric Tiles */}
             <div className="pdp-metrics-grid">
@@ -113,25 +135,33 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
               </div>
 
               <div className="pdp-metric-tile">
-                <span className="tile-val font-mono">{product.cycleFreeze || product.levels || 'В наличии'}</span>
-                <span className="tile-label">{isShockFreezer ? 'аккумуляция +20 → −18 °C' : 'вместимость / ярусы'}</span>
+                <span className="tile-val font-mono">{product.cycleFreeze || product.power}</span>
+                <span className="tile-label">{isShockFreezer && product.cycleFreeze ? 'заморозка цикла' : 'мощность и питание'}</span>
               </div>
 
               <div className="pdp-metric-tile">
                 <span className="tile-val font-mono">{product.dimensions}</span>
-                <span className="tile-label">габариты (Ш × Г × В)</span>
+                <span className="tile-label">габариты</span>
               </div>
 
               <div className="pdp-metric-tile">
-                <span className="tile-val font-mono">{product.warranty || '1 год'}</span>
-                <span className="tile-label">заводская гарантия</span>
+                <span className="tile-val font-mono">{product.warranty || 'До 1 года'}</span>
+                <span className="tile-label">гарантия и условия</span>
               </div>
             </div>
 
             {/* Price Box */}
             <div className="pdp-price-box">
-              <div className="pdp-price font-mono">{formatPrice(product.priceRub)}</div>
-              <div className="pdp-price-sub">Комплектация и доставка — в расчёте до подтверждения заказа</div>
+              <div className="pdp-price-row">
+                <div className="pdp-price font-mono">
+                  {formatPrice(product.priceRub)}
+                  {product.priceUnit && <span className="pdp-price-unit">{product.priceUnit}</span>}
+                </div>
+                {product.vatDeductible && (
+                  <span className="pdp-vat-pill font-mono">Получите вычет НДС</span>
+                )}
+              </div>
+              <div className="pdp-price-sub">Комплектация и логистика уточняются до подтверждения заказа</div>
             </div>
 
             {/* Primary Action Button */}
@@ -173,7 +203,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                     rel="noopener noreferrer"
                     className="pdp-text-btn"
                   >
-                    <span>На Авито</span>
+                    <span>Объявление на Авито</span>
                     <ArrowUpRight size={15} strokeWidth={2} />
                   </a>
                 )}
@@ -188,7 +218,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
             <div className="pdp-checkpoints">
               <div className="chk-item">
                 <Check size={16} strokeWidth={2.5} className="chk-icon" />
-                <span>Осмотр и проверка: {CONTACT_CONFIG.address} ({CONTACT_CONFIG.metro})</span>
+                <span>Осмотр и проверка в работе: {CONTACT_CONFIG.address} ({CONTACT_CONFIG.metro})</span>
               </div>
               <div className="chk-item">
                 <Check size={16} strokeWidth={2.5} className="chk-icon" />
@@ -199,7 +229,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
         </div>
       </section>
 
-      {/* Tabs Section: Specifications & Guarantee */}
+      {/* Tabs Section: Modular Specifications (Hurakan Style) */}
       <section className="pdp-specs-section">
         <div className="container">
           <div className="pdp-tabs-nav" role="tablist">
@@ -210,7 +240,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
               className={`pdp-tab-trigger ${activeTab === 'specs' ? 'active' : ''}`}
               onClick={() => setActiveTab('specs')}
             >
-              Характеристики
+              Технический паспорт
             </button>
             <button
               type="button"
@@ -227,8 +257,65 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
             <div className="pdp-specs-block">
               <h2 className="specs-section-title">Нагрузка. Размеры. Подключение.</h2>
 
-              <div className="specs-layout">
-                {/* Left Table */}
+              {product.specGroups ? (
+                <div className="spec-groups-grid">
+                  <div className="spec-group-card">
+                    <h3 className="spec-group-title font-mono">[01] ГАБАРИТЫ И ЗАГРУЗКА</h3>
+                    <table className="specs-table">
+                      <tbody>
+                        {product.specGroups.dimensions.map((s, i) => (
+                          <tr key={i}>
+                            <td className="spec-label">{s.label}</td>
+                            <td className="spec-val font-mono">{s.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="spec-group-card">
+                    <h3 className="spec-group-title font-mono">[02] ПРОИЗВОДИТЕЛЬНОСТЬ И РЕЖИМ</h3>
+                    <table className="specs-table">
+                      <tbody>
+                        {product.specGroups.performance.map((s, i) => (
+                          <tr key={i}>
+                            <td className="spec-label">{s.label}</td>
+                            <td className="spec-val font-mono">{s.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="spec-group-card">
+                    <h3 className="spec-group-title font-mono">[03] ЭЛЕКТРИКА И ПОДКЛЮЧЕНИЕ</h3>
+                    <table className="specs-table">
+                      <tbody>
+                        {product.specGroups.electrical.map((s, i) => (
+                          <tr key={i}>
+                            <td className="spec-label">{s.label}</td>
+                            <td className="spec-val font-mono">{s.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="spec-group-card">
+                    <h3 className="spec-group-title font-mono">[04] ПРОИЗВОДИТЕЛЬ И СЕРВИС</h3>
+                    <table className="specs-table">
+                      <tbody>
+                        {product.specGroups.service.map((s, i) => (
+                          <tr key={i}>
+                            <td className="spec-label">{s.label}</td>
+                            <td className="spec-val font-mono">{s.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ) : (
                 <div className="specs-table-wrap">
                   <table className="specs-table">
                     <tbody>
@@ -240,56 +327,12 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                       ))}
                     </tbody>
                   </table>
-                  <p className="specs-disclaimer font-mono">
-                    Точность данных — по паспорту завода. Гарантия действует с момента отгрузки.
-                  </p>
                 </div>
+              )}
 
-                {/* Right Dark Widget */}
-                <div className="pdp-dark-widget">
-                  <h3 className="widget-title">
-                    {isShockFreezer ? 'Планируйте загрузку на смену' : 'Режим непрерывной работы'}
-                  </h3>
-
-                  {isShockFreezer ? (
-                    <>
-                      <div className="widget-cycle">
-                        <span className="cycle-type font-mono">ЗАМОРОЗКА</span>
-                        <div className="cycle-temp font-mono">+20 → −18 °C</div>
-                        <div className="cycle-time font-mono">{product.cycleFreeze || '24 кг за 75 минут'}</div>
-                      </div>
-
-                      <div className="widget-cycle" style={{ marginTop: '20px' }}>
-                        <span className="cycle-type font-mono">ОХЛАЖДЕНИЕ</span>
-                        <div className="cycle-temp font-mono">+90 → +3 °C</div>
-                        <div className="cycle-time font-mono">{product.cycleCool || '55 минут'}</div>
-                      </div>
-
-                      <p className="widget-note">
-                        Автоматическая оттайка горячим газом за 10 минут между рабочими циклами.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <div className="widget-cycle">
-                        <span className="cycle-type font-mono">УДЕРЖАНИЕ ТЕМПЕРАТУРЫ</span>
-                        <div className="cycle-temp font-mono">{product.tempRange}</div>
-                        <div className="cycle-time font-mono">Равномерный статический / вентилируемый обдув</div>
-                      </div>
-
-                      <div className="widget-cycle" style={{ marginTop: '20px' }}>
-                        <span className="cycle-type font-mono">ЭНЕРГОПОТРЕБЛЕНИЕ</span>
-                        <div className="cycle-temp font-mono">{product.power}</div>
-                        <div className="cycle-time font-mono">Экономичный режим при постоянной загрузке</div>
-                      </div>
-
-                      <p className="widget-note">
-                        Цельнозаливной корпус из пенополиуретана снижает потери холода.
-                      </p>
-                    </>
-                  )}
-                </div>
-              </div>
+              <p className="specs-disclaimer font-mono">
+                Данные сверены с паспортом оборудования и актуальным описанием на Авито.
+              </p>
             </div>
           ) : (
             <div className="pdp-specs-block">
@@ -297,46 +340,19 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
               <div className="delivery-info-grid">
                 <div className="delivery-card">
                   <h4>Доставка по всей РФ</h4>
-                  <p>Отправляем через проверенные ТК («Деловые Линии», «ПЭК», «Байкал Сервис») с обязательным страхованием и жесткой деревянной обрешеткой.</p>
+                  <p>Отправляем через проверенные транспортные компании в заводской упаковке / жесткой обрешетке. По ряду салат-баров и ванн действует бесплатная доставка по России.</p>
                 </div>
                 <div className="delivery-card">
                   <h4>Самовывоз со склада в СПб</h4>
-                  <p>Возможен самовывоз со склада в Санкт-Петербурге. Поможем с погрузкой на ваш грузовой транспорт или фургон.</p>
+                  <p>Адрес: {CONTACT_CONFIG.address} ({CONTACT_CONFIG.metro}). Работаем ежедневно с 10:00 до 20:00 без выходных.</p>
                 </div>
                 <div className="delivery-card">
-                  <h4>Сервис и запчасти</h4>
-                  <p>В наличии компрессоры, вентиляторы, термодатчики, уплотнители и платы управления. Собственный сервисный инженер на связи.</p>
+                  <h4>Гарантия и запчасти</h4>
+                  <p>Официальная гарантия до 1 года. Комплектующие для оборудования Кобальт и VALEX поддерживаются на складе в РФ.</p>
                 </div>
               </div>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* 3 Value Cards */}
-      <section className="pdp-trust-cards-section">
-        <div className="container">
-          <h2 className="section-title">Понятная стоимость. Доступный сервис.</h2>
-
-          <div className="pdp-trust-grid">
-            <div className="pdp-trust-card">
-              <span className="trust-eyebrow font-mono">ДОСТАВКА</span>
-              <h3 className="trust-card-title">Доставка с расчётом</h3>
-              <p>Уточним стоимость и сроки доставки до вашего адреса. Согласуем отправку до подтверждения заказа.</p>
-            </div>
-
-            <div className="pdp-trust-card">
-              <span className="trust-eyebrow font-mono">ГАРАНТИЯ</span>
-              <h3 className="trust-card-title">Детали в наличии</h3>
-              <p>Гарантия производителя — 1 год. Комплектующие для регулярного обслуживания на складе.</p>
-            </div>
-
-            <div className="pdp-trust-card">
-              <span className="trust-eyebrow font-mono">ОСМОТР</span>
-              <h3 className="trust-card-title">Осмотр перед покупкой</h3>
-              <p>Посмотрите оборудование в Петербурге. Согласуем время и покажем нужное в реальной работе.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -347,7 +363,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
             <div className="cta-left">
               <span className="section-eyebrow font-mono">ПОЛНАЯ СТОИМОСТЬ ДО ЗАКАЗА</span>
               <h2 className="cta-title">Рассчитайте полную стоимость до покупки.</h2>
-              <p className="cta-sub">Уточним загрузку, проверим подключение и учтём доставку.</p>
+              <p className="cta-sub">Уточним загрузку, проверим подключение 220/380 В и учтём доставку до вашего адреса.</p>
             </div>
 
             <div className="cta-right">
@@ -359,7 +375,7 @@ export default function ProductDetailPage({ product, onBack, onOpenQuote, onToas
                 <span>Получить расчёт</span>
                 <ArrowRight size={18} strokeWidth={2} />
               </button>
-              <span className="cta-hours font-mono">Ежедневно, 10:00–20:00</span>
+              <span className="cta-hours font-mono">{CONTACT_CONFIG.workHours}</span>
             </div>
           </div>
         </div>

@@ -39,12 +39,37 @@ export default function Hero({ onSelectProduct, onOpenQuote }) {
           <p className="hero-note">
             Подбор и отгрузка в день оплаты. Склад и демо-зал в СПб.
           </p>
+
+          <div className="hero-metrics-strip" aria-label="Ключевые показатели каталога">
+            <div className="hero-stat-item">
+              <span className="hero-stat-val font-mono">24 модели</span>
+              <span className="hero-stat-label">в каталоге с НДС</span>
+            </div>
+            <div className="hero-stat-item">
+              <span className="hero-stat-val font-mono">до −35 °C</span>
+              <span className="hero-stat-label">шоковая заморозка</span>
+            </div>
+            <div className="hero-stat-item">
+              <span className="hero-stat-val font-mono">220 / 380 В</span>
+              <span className="hero-stat-label">сетевое питание</span>
+            </div>
+            <div className="hero-stat-item">
+              <span className="hero-stat-val font-mono">с 2017 г.</span>
+              <span className="hero-stat-label">склад ул. Бехтерева, 2</span>
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Flagship Showcase Card */}
         <div 
           className="hero-showcase-card"
           onClick={() => onSelectProduct('blast-freezer-12')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectProduct('blast-freezer-12');
+            }
+          }}
           role="button"
           tabIndex={0}
           title="Открыть характеристики модели на 12 уровней"

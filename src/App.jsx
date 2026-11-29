@@ -166,6 +166,7 @@ export default function App() {
           <ProductDetailPage
             product={selectedProduct}
             onBack={handleBackToHome}
+            onSelectProduct={handleSelectProduct}
             onOpenQuote={handleOpenQuote}
             onToast={showToast}
           />
